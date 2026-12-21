@@ -11,7 +11,7 @@
         $(this).find('.tabledrag-hide').prev().prev().prev().prev().find('.form-item-field-tut-body-image-current-' + id[1] + '-meta-title').find('label').text("Step Text");
         $(this).find('.tabledrag-hide').prev().prev().prev().prev().find('.form-item-field-tut-body-image-current-' + id[1] + '-meta-title').find('.description').text("This text will be added to your clipboard for the text in the step.");
         if ( !$(this).find('.tabledrag-hide').prev().find('button.copy-tutorial-fid').length ) {
-          $(this).find('.tabledrag-hide').prev().append('<button type="button" class="copy-tutorial-fid" onclick="copyFid(' + id[1] + ", " + stepWeight + ')">Copy Step</button><br/><br/><strong>FID:</strong> ' + id[1]);
+          $(this).find('.tabledrag-hide').prev().append('<button type="button" class="copy-tutorial-fid" onclick="copyFid(' + id[1] + ', this)">Copy Step</button><br/><br/><strong>FID:</strong> ' + id[1]);
         }
       });
     }
@@ -25,9 +25,13 @@
 })(jQuery);
 
 // Copies FID to clipboard
-function copyFid(fid, step) {
+function copyFid(fid, button) {
   var el = document.createElement('textarea');
-  var text = document.getElementById('edit-field-tut-body-image-' + step + '-title').value;
+  // Find the image title input in the same table row as the button rather
+  // than guessing its ID, which varies by theme and row weight.
+  var row = button ? button.closest('tr') : null;
+  var titleInput = row ? row.querySelector('input[name$="[title]"]') : null;
+  var text = titleInput ? titleInput.value : '';
   if (text === "") {
     text = 'Add Step Text Here';
   }

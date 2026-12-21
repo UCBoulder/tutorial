@@ -1,6 +1,9 @@
 tutorial:
   js:
     js/tutorial-node-form.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
   license:
     name: 'GPL-2.0-or-later'
     url: 'https://www.drupal.org/licensing/faq'
